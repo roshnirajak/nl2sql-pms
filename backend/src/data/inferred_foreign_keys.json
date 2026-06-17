@@ -1,0 +1,992 @@
+[
+  {
+    "table": "attachable_journals",
+    "column": "attachment_id",
+    "references": "attachments.id"
+  },
+  {
+    "table": "attachable_journals",
+    "column": "journal_id",
+    "references": "journals.id"
+  },
+  {
+    "table": "autologin_session_links",
+    "column": "session_id",
+    "references": "sessions.id"
+  },
+  {
+    "table": "autologin_session_links",
+    "column": "token_id",
+    "references": "tokens.id"
+  },
+  {
+    "table": "bcf_comments",
+    "column": "journal_id",
+    "references": "journals.id"
+  },
+  {
+    "table": "bcf_issues",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "budget_journals",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "budgets",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "calculated_value_errors",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "categories",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "changes",
+    "column": "changeset_id",
+    "references": "changesets.id"
+  },
+  {
+    "table": "changeset_journals",
+    "column": "repository_id",
+    "references": "repositories.id"
+  },
+  {
+    "table": "changeset_journals",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "changesets",
+    "column": "repository_id",
+    "references": "repositories.id"
+  },
+  {
+    "table": "changesets",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "changesets_work_packages",
+    "column": "changeset_id",
+    "references": "changesets.id"
+  },
+  {
+    "table": "changesets_work_packages",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "cost_entries",
+    "column": "cost_type_id",
+    "references": "cost_types.id"
+  },
+  {
+    "table": "cost_entries",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "cost_entries",
+    "column": "rate_id",
+    "references": "rates.id"
+  },
+  {
+    "table": "cost_entries",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "cost_entries",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "cost_queries",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "cost_queries",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "custom_actions_projects",
+    "column": "custom_action_id",
+    "references": "custom_actions.id"
+  },
+  {
+    "table": "custom_actions_projects",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "custom_actions_roles",
+    "column": "custom_action_id",
+    "references": "custom_actions.id"
+  },
+  {
+    "table": "custom_actions_roles",
+    "column": "role_id",
+    "references": "roles.id"
+  },
+  {
+    "table": "custom_actions_statuses",
+    "column": "custom_action_id",
+    "references": "custom_actions.id"
+  },
+  {
+    "table": "custom_actions_types",
+    "column": "custom_action_id",
+    "references": "custom_actions.id"
+  },
+  {
+    "table": "custom_actions_types",
+    "column": "type_id",
+    "references": "types.id"
+  },
+  {
+    "table": "custom_fields",
+    "column": "custom_field_section_id",
+    "references": "custom_field_sections.id"
+  },
+  {
+    "table": "custom_fields_projects",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "custom_fields_projects",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "custom_fields_types",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "custom_fields_types",
+    "column": "type_id",
+    "references": "types.id"
+  },
+  {
+    "table": "custom_options",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "custom_values",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "customizable_journals",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "customizable_journals",
+    "column": "journal_id",
+    "references": "journals.id"
+  },
+  {
+    "table": "deploy_status_checks",
+    "column": "deploy_target_id",
+    "references": "deploy_targets.id"
+  },
+  {
+    "table": "deploy_status_checks",
+    "column": "github_pull_request_id",
+    "references": "github_pull_requests.id"
+  },
+  {
+    "table": "document_journals",
+    "column": "category_id",
+    "references": "categories.id"
+  },
+  {
+    "table": "document_journals",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "documents",
+    "column": "category_id",
+    "references": "categories.id"
+  },
+  {
+    "table": "documents",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "done_statuses_for_project",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "emoji_reactions",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "enabled_modules",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "enumerations",
+    "column": "color_id",
+    "references": "colors.id"
+  },
+  {
+    "table": "enumerations",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "export_settings",
+    "column": "query_id",
+    "references": "queries.id"
+  },
+  {
+    "table": "favorites",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "feedback_reports",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "file_links",
+    "column": "storage_id",
+    "references": "storages.id"
+  },
+  {
+    "table": "forums",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "github_check_runs",
+    "column": "github_pull_request_id",
+    "references": "github_pull_requests.id"
+  },
+  {
+    "table": "github_pull_requests",
+    "column": "github_user_id",
+    "references": "github_users.id"
+  },
+  {
+    "table": "github_pull_requests_work_packages",
+    "column": "github_pull_request_id",
+    "references": "github_pull_requests.id"
+  },
+  {
+    "table": "github_pull_requests_work_packages",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "gitlab_issues",
+    "column": "gitlab_user_id",
+    "references": "gitlab_users.id"
+  },
+  {
+    "table": "gitlab_issues_work_packages",
+    "column": "gitlab_issue_id",
+    "references": "gitlab_issues.id"
+  },
+  {
+    "table": "gitlab_issues_work_packages",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "gitlab_merge_requests",
+    "column": "gitlab_user_id",
+    "references": "gitlab_users.id"
+  },
+  {
+    "table": "gitlab_merge_requests_work_packages",
+    "column": "gitlab_merge_request_id",
+    "references": "gitlab_merge_requests.id"
+  },
+  {
+    "table": "gitlab_merge_requests_work_packages",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "gitlab_pipelines",
+    "column": "gitlab_merge_request_id",
+    "references": "gitlab_merge_requests.id"
+  },
+  {
+    "table": "gitlab_pipelines",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "grid_widgets",
+    "column": "grid_id",
+    "references": "grids.id"
+  },
+  {
+    "table": "grids",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "grids",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "group_users",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "hierarchical_items",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "ical_token_query_assignments",
+    "column": "query_id",
+    "references": "queries.id"
+  },
+  {
+    "table": "ifc_models",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "job_statuses",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "journals",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "journals_timefix_backup",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "labor_budget_items",
+    "column": "budget_id",
+    "references": "budgets.id"
+  },
+  {
+    "table": "labor_budget_items",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "last_project_folders",
+    "column": "project_storage_id",
+    "references": "project_storages.id"
+  },
+  {
+    "table": "ldap_groups_memberships",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "ldap_groups_synchronized_filters",
+    "column": "ldap_auth_source_id",
+    "references": "ldap_auth_sources.id"
+  },
+  {
+    "table": "ldap_groups_synchronized_groups",
+    "column": "ldap_auth_source_id",
+    "references": "ldap_auth_sources.id"
+  },
+  {
+    "table": "material_budget_items",
+    "column": "budget_id",
+    "references": "budgets.id"
+  },
+  {
+    "table": "material_budget_items",
+    "column": "cost_type_id",
+    "references": "cost_types.id"
+  },
+  {
+    "table": "meeting_agenda_item_journals",
+    "column": "journal_id",
+    "references": "journals.id"
+  },
+  {
+    "table": "meeting_agenda_item_journals",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "meeting_agenda_items",
+    "column": "meeting_id",
+    "references": "meetings.id"
+  },
+  {
+    "table": "meeting_agenda_items",
+    "column": "meeting_section_id",
+    "references": "meeting_sections.id"
+  },
+  {
+    "table": "meeting_agenda_items",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "meeting_content_journals",
+    "column": "meeting_id",
+    "references": "meetings.id"
+  },
+  {
+    "table": "meeting_contents",
+    "column": "meeting_id",
+    "references": "meetings.id"
+  },
+  {
+    "table": "meeting_journals",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "meeting_outcomes",
+    "column": "meeting_agenda_item_id",
+    "references": "meeting_agenda_items.id"
+  },
+  {
+    "table": "meeting_outcomes",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "meeting_participants",
+    "column": "meeting_id",
+    "references": "meetings.id"
+  },
+  {
+    "table": "meeting_participants",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "meeting_sections",
+    "column": "meeting_id",
+    "references": "meetings.id"
+  },
+  {
+    "table": "meetings",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "meetings",
+    "column": "recurring_meeting_id",
+    "references": "recurring_meetings.id"
+  },
+  {
+    "table": "member_roles",
+    "column": "member_id",
+    "references": "members.id"
+  },
+  {
+    "table": "member_roles",
+    "column": "role_id",
+    "references": "roles.id"
+  },
+  {
+    "table": "members",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "members",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "message_journals",
+    "column": "forum_id",
+    "references": "forums.id"
+  },
+  {
+    "table": "messages",
+    "column": "forum_id",
+    "references": "forums.id"
+  },
+  {
+    "table": "news",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "news_journals",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "notification_settings",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "notification_settings",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "notifications",
+    "column": "journal_id",
+    "references": "journals.id"
+  },
+  {
+    "table": "oauth_client_tokens",
+    "column": "oauth_client_id",
+    "references": "oauth_clients.id"
+  },
+  {
+    "table": "oauth_client_tokens",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "oidc_group_links",
+    "column": "auth_provider_id",
+    "references": "auth_providers.id"
+  },
+  {
+    "table": "oidc_group_memberships",
+    "column": "auth_provider_id",
+    "references": "auth_providers.id"
+  },
+  {
+    "table": "oidc_group_memberships",
+    "column": "group_user_id",
+    "references": "group_users.id"
+  },
+  {
+    "table": "oidc_user_session_links",
+    "column": "session_id",
+    "references": "sessions.id"
+  },
+  {
+    "table": "oidc_user_tokens",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "ordered_work_packages",
+    "column": "query_id",
+    "references": "queries.id"
+  },
+  {
+    "table": "ordered_work_packages",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "project_custom_field_project_mappings",
+    "column": "custom_field_id",
+    "references": "custom_fields.id"
+  },
+  {
+    "table": "project_custom_field_project_mappings",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "project_phase_definitions",
+    "column": "color_id",
+    "references": "colors.id"
+  },
+  {
+    "table": "project_phase_journals",
+    "column": "journal_id",
+    "references": "journals.id"
+  },
+  {
+    "table": "project_phases",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "project_queries",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "project_storages",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "project_storages",
+    "column": "storage_id",
+    "references": "storages.id"
+  },
+  {
+    "table": "projects_types",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "projects_types",
+    "column": "type_id",
+    "references": "types.id"
+  },
+  {
+    "table": "queries",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "queries",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "rates",
+    "column": "cost_type_id",
+    "references": "cost_types.id"
+  },
+  {
+    "table": "rates",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "rates",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "recaptcha_entries",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "recurring_meetings",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "reminder_notifications",
+    "column": "notification_id",
+    "references": "notifications.id"
+  },
+  {
+    "table": "reminder_notifications",
+    "column": "reminder_id",
+    "references": "reminders.id"
+  },
+  {
+    "table": "reminder_recipients",
+    "column": "reminder_id",
+    "references": "reminders.id"
+  },
+  {
+    "table": "reminder_recipients",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "remote_identities",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "repositories",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "role_permissions",
+    "column": "role_id",
+    "references": "roles.id"
+  },
+  {
+    "table": "scheduled_meetings",
+    "column": "meeting_id",
+    "references": "meetings.id"
+  },
+  {
+    "table": "scheduled_meetings",
+    "column": "recurring_meeting_id",
+    "references": "recurring_meetings.id"
+  },
+  {
+    "table": "scim_clients",
+    "column": "auth_provider_id",
+    "references": "auth_providers.id"
+  },
+  {
+    "table": "sessions",
+    "column": "session_id",
+    "references": "sessions.id"
+  },
+  {
+    "table": "sessions",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "statuses",
+    "column": "color_id",
+    "references": "colors.id"
+  },
+  {
+    "table": "storages_file_links_journals",
+    "column": "file_link_id",
+    "references": "file_links.id"
+  },
+  {
+    "table": "storages_file_links_journals",
+    "column": "journal_id",
+    "references": "journals.id"
+  },
+  {
+    "table": "time_entries",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "time_entries",
+    "column": "rate_id",
+    "references": "rates.id"
+  },
+  {
+    "table": "time_entries",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "time_entries",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "time_entry_activities_projects",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "time_entry_journals",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "time_entry_journals",
+    "column": "rate_id",
+    "references": "rates.id"
+  },
+  {
+    "table": "time_entry_journals",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "time_entry_journals",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "tokens",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "two_factor_authentication_devices",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "types",
+    "column": "color_id",
+    "references": "colors.id"
+  },
+  {
+    "table": "user_auth_provider_links",
+    "column": "auth_provider_id",
+    "references": "auth_providers.id"
+  },
+  {
+    "table": "user_auth_provider_links",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "user_passwords",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "user_preferences",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "users",
+    "column": "ldap_auth_source_id",
+    "references": "ldap_auth_sources.id"
+  },
+  {
+    "table": "version_settings",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "version_settings",
+    "column": "version_id",
+    "references": "versions.id"
+  },
+  {
+    "table": "versions",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "views",
+    "column": "query_id",
+    "references": "queries.id"
+  },
+  {
+    "table": "watchers",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "webhooks_events",
+    "column": "webhooks_webhook_id",
+    "references": "webhooks_webhooks.id"
+  },
+  {
+    "table": "webhooks_logs",
+    "column": "webhooks_webhook_id",
+    "references": "webhooks_webhooks.id"
+  },
+  {
+    "table": "webhooks_projects",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "webhooks_projects",
+    "column": "webhooks_webhook_id",
+    "references": "webhooks_webhooks.id"
+  },
+  {
+    "table": "wiki_pages",
+    "column": "wiki_id",
+    "references": "wikis.id"
+  },
+  {
+    "table": "wiki_redirects",
+    "column": "wiki_id",
+    "references": "wikis.id"
+  },
+  {
+    "table": "wikis",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "work_package_assigned_hours",
+    "column": "user_id",
+    "references": "users.id"
+  },
+  {
+    "table": "work_package_assigned_hours",
+    "column": "work_package_id",
+    "references": "work_packages.id"
+  },
+  {
+    "table": "work_package_journals",
+    "column": "budget_id",
+    "references": "budgets.id"
+  },
+  {
+    "table": "work_package_journals",
+    "column": "category_id",
+    "references": "categories.id"
+  },
+  {
+    "table": "work_package_journals",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "work_package_journals",
+    "column": "project_phase_definition_id",
+    "references": "project_phase_definitions.id"
+  },
+  {
+    "table": "work_package_journals",
+    "column": "type_id",
+    "references": "types.id"
+  },
+  {
+    "table": "work_package_journals",
+    "column": "version_id",
+    "references": "versions.id"
+  },
+  {
+    "table": "work_packages",
+    "column": "budget_id",
+    "references": "budgets.id"
+  },
+  {
+    "table": "work_packages",
+    "column": "category_id",
+    "references": "categories.id"
+  },
+  {
+    "table": "work_packages",
+    "column": "project_id",
+    "references": "projects.id"
+  },
+  {
+    "table": "work_packages",
+    "column": "project_phase_definition_id",
+    "references": "project_phase_definitions.id"
+  },
+  {
+    "table": "work_packages",
+    "column": "type_id",
+    "references": "types.id"
+  },
+  {
+    "table": "work_packages",
+    "column": "version_id",
+    "references": "versions.id"
+  },
+  {
+    "table": "workflows",
+    "column": "role_id",
+    "references": "roles.id"
+  },
+  {
+    "table": "workflows",
+    "column": "type_id",
+    "references": "types.id"
+  }
+]
