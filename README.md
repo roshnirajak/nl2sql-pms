@@ -37,38 +37,56 @@ The application intercepts database mutation queries in real-time, enforcing str
 
 ## 🏗️ System Architecture & Data Flow
 
-The diagram below details how the frontend client, the Fastify backend server, the PostgreSQL databases, and the local Ollama LLM coordinate to turn a natural language prompt into visual, actionable insights:
+The application consists of a React frontend client, a Fastify backend API server, a local Ollama LLM instance, and two PostgreSQL databases.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as User (Client UI)
-    participant Front as React Frontend
-    participant Back as Fastify Backend
-    participant LLM as Ollama (Llama 3.2)
-    database AppDB as Application DB (Metadata)
-    database PMSDB as PMS DB (Operations)
+### Architecture Overview
 
-    User->>Front: Enters question (e.g., "List updates for @[Roshni]")
-    Front->>Front: Parses and auto-completes mentions (@user, @task)
-    Front->>Back: POST /query { question, projectId, mentions }
-    Back->>Back: Intent Detection (Safe SELECT verification)
-    Back->>PMSDB: Fetch schema information & Inferred relationships
-    PMSDB-->>Back: Returns column types & relationships
-    Back->>LLM: Generate SQL Prompt (question + schema + mentions)
-    LLM-->>Back: Raw SQL statement
-    Back->>Back: SQL Rewriter & Column Auto-Correction
-    Back->>Back: Validation (re-checks safety rules)
-    Back->>AppDB: Execute SQL (Main DB)
-    Note over Back,AppDB: If execution fails, fallback to PMS DB
-    AppDB-->>Back: Query result rows
-    Back->>LLM: Analyze Data Prompt (question + rows)
-    LLM-->>Back: JSON (insights summary + chart type recommendation)
-    Back->>AppDB: Save Chat Message (user & assistant state)
-    Back-->>Front: HTTP Response { sql, rows, source, analysis }
-    Front->>Front: State update (saves to active chat history)
-    Front->>User: Displays Text Summary, SVG Chart, Interactive Data Table/Activity Timeline
+```text
+  ┌─────────────────────────────────────────────────────────────────┐
+  │                           React Client                          │
+  │             (Chat UI, Auto-complete Mentions, SVG Charts)       │
+  └──────────────────────────────┬──────────────────────────────────┘
+                                 │ (1) Ask Question (POST /query)
+                                 │ (10) Return Insights (JSON)
+                                 ▼
+  ┌─────────────────────────────────────────────────────────────────┐
+  │                        Fastify API Server                       │
+  │           (Routes, SQL Refiner, Validator Sandbox, Logger)      │
+  └──────────────┬───────────────────────────────┬──────────────────┘
+                 │                               │
+                 │ (2) Query Schema & Context    │ (4) Prompt LLM for SQL
+                 │ (8) Save History & Chats      │ (7) Send Data for Analysis
+                 ▼                               ▼
+  ┌──────────────────────────────┐┌─────────────────────────────────┐
+  │       PostgreSQL Server      ││          Ollama Instance        │
+  │                              ││          (qwen2.5-coder:7b)     │
+  │  ┌────────────────────────┐  ││                                 │
+  │  │         pms_db         │  ││ ┌─────────────────────────────┐ │
+  │  │ (Operational Database) │  ││ │  - Translate NL to SQL      │ │
+  │  └────────────────────────┘  ││ │  - Summarize Output Rows    │ │
+  │                              ││ │  - Recommend SVG Charts     │ │
+  │  ┌────────────────────────┐  ││ └─────────────────────────────┘ │
+  │  │       nl2sql_app       │  │└─────────────────────────────────┘
+  │  │ (App Chats & Metadata) │  │
+  │  └────────────────────────┘  │
+  └──────────────────────────────┘
 ```
+
+### Data Flow Execution Steps
+
+1. **User Request**: The user enters a question in the React Chat input (e.g., *"compare workload of @UserA and @UserB"*). The frontend parses inline `@` mentions to package precise entity metadata.
+2. **Backend Entry**: The client sends a `POST /query` request to Fastify backend containing the question, project ID, and mention contexts.
+3. **Context Assembly**: The backend queries the operational database (`pms_db`) for its columns schema, table relationships, and the specific metadata details of the mentioned users/tasks.
+4. **AI Generation (SQL)**: Fastify formats the database schema into a structured text prompt and requests the local Ollama LLM to generate the equivalent SQL query.
+5. **Validation Sandbox**: The returned SQL goes through the Validator Sandbox. It checks the AST/query rules ensuring only read-only `SELECT` commands are present. Any mutating queries (`DELETE`, `INSERT`, etc.) are blocked.
+6. **Execution & Fallback**: The backend runs the validated SQL against the application database (`nl2sql_app`) first. If that schema fails, it falls back to execution on the operational database (`pms_db`).
+7. **AI Analysis & Insights**: The resulting rows are sent back to the LLM (Ollama) along with the original question. Ollama generates a chronological summary and recommends an appropriate dashboard SVG chart configuration (Bar, Line, Pie, or None).
+8. **History Logging**: The chat transaction is saved in the application DB (`nl2sql_app`) under `chat_messages` for persistent chat logging.
+9. **UI Rendering**: The JSON payload is returned to the React frontend. The dashboard renders:
+   - The AI-written narrative summary.
+   - An interactive SVG visual chart with responsive tooltips.
+   - A paginated data table (or vertical timeline for journal event streams).
+   - An editable SQL Code playground.
 
 ---
 
@@ -154,16 +172,35 @@ Make sure you have two databases created in PostgreSQL:
 
 ## 📂 Codebase Reference & Navigation
 
-Below is a map highlighting the critical components of the system to aid code exploration:
+Below is a folder structure guide and detailed reference table highlighting the critical components of the system to aid code exploration:
 
-### Backend Services & Routes
-- [backend/src/index.ts](file:///f:/Projects/nl2sql/backend/src/index.ts): Fastify application entry point, routing initialization, and database handshake.
-- [backend/src/routes/query.ts](file:///f:/Projects/nl2sql/backend/src/routes/query.ts): Core query pipeline processing Natural Language questions, compiling prompts, requesting LLM inferences, and executing SQL.
-- [backend/src/routes/execute-sql.ts](file:///f:/Projects/nl2sql/backend/src/routes/execute-sql.ts): Direct SQL execution sandbox with query validation and dual-database failover.
-- [backend/src/services/sqlRewriter.ts](file:///f:/Projects/nl2sql/backend/src/services/sqlRewriter.ts): Query post-processor that fixes missing columns, normalizes identifier comparisons, and corrects typos.
-- [backend/src/services/sqlValidator.ts](file:///f:/Projects/nl2sql/backend/src/services/sqlValidator.ts): Regex-based protection layer blocking modifying statements to keep queries read-only.
-- [backend/src/services/dataAnalyzer.ts](file:///f:/Projects/nl2sql/backend/src/services/dataAnalyzer.ts): Formulates analysis summaries and determines suitable SVG dashboard chart dimensions.
+```text
+nl2sql/
+├── backend/                  # Fastify REST backend
+│   ├── src/
+│   │   ├── ai/               # Ollama configuration and query prompt builders
+│   │   ├── db/               # PostgreSQL database connection pool initializers
+│   │   ├── routes/           # REST endpoints (query, projects, schema, search)
+│   │   └── services/         # Code validation sandbox, SQL rewriter, data analyzer
+│   └── .env.example          # Backend configuration settings template
+├── frontend/                 # React SPA frontend
+│   ├── src/
+│   │   ├── components/       # SVG Interactive DataChart visualizer component
+│   │   ├── App.tsx           # Dashboard layout, state manager, activity timelines
+│   │   └── index.css         # Global styling parameters (light/dark variables)
+│   └── package.json          # React, Tailwind, and Zustand configuration files
+└── README.md                 # Main workspace documentation
+```
 
-### Frontend Components & Views
-- [frontend/src/App.tsx](file:///f:/Projects/nl2sql/frontend/src/App.tsx): Primary dashboard shell, chat history state, auto-complete dropdown logic, and vertical timelines.
-- [frontend/src/components/DataChart.tsx](file:///f:/Projects/nl2sql/frontend/src/components/DataChart.tsx): Interactive SVG charts engine (Line, Bar, Pie/Donut charts) with built-in custom tooltip handlers.
+| File / Component | Type | Responsibility / Description |
+| :--- | :--- | :--- |
+| **Backend Core** | | |
+| [`backend/src/index.ts`](./backend/src/index.ts) | Entry Point | Fastify server setup, CORS configuration, routing registrations, and DB connection pooling. |
+| [`backend/src/routes/query.ts`](./backend/src/routes/query.ts) | Core Route | Manages natural language query translation, LLM prompt generation, query execution, and conversation history updates. |
+| [`backend/src/routes/execute-sql.ts`](./backend/src/routes/execute-sql.ts) | Execution Route | Receives custom SQL updates, validates safety rules, and runs the query with dual-database fallback (`app_db` -> `pms_db`). |
+| [`backend/src/services/sqlRewriter.ts`](./backend/src/services/sqlRewriter.ts) | Helper Service | Autocorrects query typos, fixes missing columns, and normalizes identifier comparisons. |
+| [`backend/src/services/sqlValidator.ts`](./backend/src/services/sqlValidator.ts) | Security Filter | Regex-based protection layer blocking modifying statements (UPDATE, DELETE, etc.) to keep query sandbox read-only. |
+| [`backend/src/services/dataAnalyzer.ts`](./backend/src/services/dataAnalyzer.ts) | Analytics Service | Prompts LLM for chronological summary responses and recommends suitable SVG chart configuration parameters. |
+| **Frontend Core** | | |
+| [`frontend/src/App.tsx`](./frontend/src/App.tsx) | Main Component | Renders the dashboard panels, chat box layout, sidebar filters, user timeline nodes, and dropdown search autocompletes. |
+| [`frontend/src/components/DataChart.tsx`](./frontend/src/components/DataChart.tsx) | Visualizer Component | Custom SVG rendering logic for Line, Bar, and Pie charts equipped with coordinate tooltip states. |
